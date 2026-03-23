@@ -1,0 +1,64 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #drawer class="sidenav" fixedInViewport
+      [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+      [mode]="(isHandset$ | async) ? 'over' : 'side'"
+      >
+    <mat-toolbar color="primary">MSFEstimate</mat-toolbar>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard/load" 
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{exact : true}"
+      (click)="drawer.toggle()">Load</a>
+      <a mat-list-item (click)="drawer.toggle()" routerLink="/dashboard/reports" routerLinkActive="active-link">Reports</a>
+      <a mat-list-item  (click)="drawer.toggle()" routerLink="/dashboard/paymentEntry" routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{exact : true}">Payments</a>
+      <a mat-list-item  (click)="drawer.toggle()" routerLink="/dashboard/paymentDetails" routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{exact : true}">Agent</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <button
+        type="button"
+        aria-label="Toggle sidenav"
+        mat-icon-button
+        (click)="drawer.toggle()"
+        *ngIf="isHandset$ | async">
+        <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+      </button>
+
+        <span class="spacer">
+          <div [class.hidden]="isHandset$ | async">
+            <a mat-button routerLink="/dashboard/load" 
+              routerLinkActive="active-link"
+              [routerLinkActiveOptions]="{exact : true}">Load</a>
+            <a mat-button routerLink="/dashboard/reports" 
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{exact : true}"
+              >Reports</a>
+            <a mat-button routerLink="/dashboard/paymentEntry" routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{exact : true}"
+            >Payments</a>
+            <a mat-button routerLink="/dashboard/paymentDetails" 
+            routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{exact : true}">Agent</a>
+          </div>
+        </span>
+
+      <button
+        type="button"
+        mat-icon-button
+        id="hed"
+        (click)="logout()"
+        >
+        <mat-icon>logout</mat-icon>
+      </button>
+      
+    </mat-toolbar>
+    <!-- Add Content Here -->
+    
+    <router-outlet></router-outlet>
+
+  </mat-sidenav-content>
+</mat-sidenav-container>

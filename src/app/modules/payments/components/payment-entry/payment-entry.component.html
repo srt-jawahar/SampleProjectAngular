@@ -1,0 +1,73 @@
+<form [formGroup]="paymentEntryForm">
+    <mat-card class="shipping-card">
+        <mat-card-header>
+            <mat-card-title>Payment Entry Information</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            <div class="row">
+                <div class="col-6">
+                    <mat-form-field class="full-width">
+                        <mat-label>Select Agent</mat-label> 
+                        <mat-select placeholder="Choose an Agent"
+                            formControlName="agent" (selectionChange)="agentSelection($event)"
+                            >
+                        <mat-option *ngFor="let agent of agents" [value]="agent.name">
+                            {{ agent.name }}
+                        </mat-option>
+                        </mat-select>
+
+                        <mat-error *ngIf="paymentEntryForm.controls['agent'].hasError('required')">
+                            Agent is <strong>required</strong>
+                        </mat-error>
+
+                    </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row" *ngIf="hideAgentInput">
+                <div class="col-6">
+                  <mat-form-field class="full-width">
+                    <input matInput placeholder="Agent Name" formControlName="agent" *ngIf="hideAgentInput">
+                  </mat-form-field>
+                </div>
+              </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <mat-form-field class="full-width">
+                        <mat-label>Choose a date</mat-label>
+                        <input matInput [matDatepicker]="picker" formControlName="date">
+                        <mat-hint>MM/DD/YYYY</mat-hint>
+                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                      </mat-form-field>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-6">
+                    <mat-form-field class="full-width">
+                        <mat-label>Amount</mat-label>
+                        <input type="number" matInput formControlName="amount" id="amount" name="amount">
+
+                        <mat-error *ngIf="paymentEntryForm.controls['agent'].hasError('required')">
+                            Agent is <strong>required</strong>
+                        </mat-error>
+
+                    </mat-form-field>
+                </div>
+            </div>
+<p-toast></p-toast>
+        </mat-card-content>
+        <mat-card-actions>
+            <div class="p-field col-4 md">
+                <button
+                    pButton pRipple
+                    label="Submit"
+                    icon="pi pi-check"
+                    (click)="savePayeeDetails()">
+                </button>
+            </div>
+        </mat-card-actions>
+    </mat-card>
+</form>

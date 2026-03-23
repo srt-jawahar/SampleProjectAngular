@@ -1,0 +1,139 @@
+<p-card>
+<p-card [style]="{'width': '25rem', 'margin-bottom': '2em'}" class="card">
+  <ng-template pTemplate="header">
+    <h3 style="text-align: center; margin-top: 5px; font-weight: bold;">Payment Details</h3>
+</ng-template>
+<ng-template pTemplate="body">
+  <form [formGroup]="paymentForm">
+    <div class="p-field col-12 md">
+      <label for="agent">Agent</label>
+      <p-dropdown
+        inputId="agent"
+        [autoDisplayFirst]="false"
+        [options]="listofAgents"
+        optionLabel="value"
+        optionValue="value"
+        formControlName="agent"
+        name="agent"
+        (onChange)="payments()"
+      ></p-dropdown>
+
+        <small *ngIf="paymentForm.controls['agent'].invalid && (paymentForm.controls['agent'].dirty || paymentForm.controls['agent'].touched)">
+          <small *ngIf="paymentForm.controls['agent'].errors?.['required']">
+            Agent is Required
+          </small>
+      </small>
+
+      <span>
+        {{agentPayment}}
+      </span>
+
+    </div>
+  </form>
+</ng-template>
+<!-- <ng-template pTemplate="footer">
+  <button pButton pRipple label="Due Details" class="p-button-raised p-button-success p-button-text" (click)="payments()"></button>
+</ng-template> -->
+</p-card>
+
+<div class="card">
+  <p>
+    <button pButton pRipple label="Purchase History" class="p-button-raised p-button-success p-button-text"
+    (click)="purchaseHistory()"></button>
+  </p> &nbsp;
+  <p>
+    <button pButton pRipple label="Payment History" class="p-button-raised p-button-success p-button-text"
+    (click)="paymentHistory()"></button>
+  </p>
+</div>
+
+</p-card>
+<p-toast></p-toast>
+
+  <!-- PURCHASE HISTORY -->
+
+<p-dialog
+  [(visible)]="purchaseHistoryDialog"
+  [style]="{ width : '550px' }"
+  header="Agent Load Details"
+  [modal]="true"
+  styleClass="p-fluid">
+
+  <ng-template pTemplate="content">
+    <table style="padding: 12px;">
+      <tr>
+        <th>Agent Name</th>
+        <th>date</th>
+        <th>Variety</th>
+        <th>Amount</th>
+        <th>NetWeight</th>
+      </tr>
+      <tr *ngFor="let temp of purchasehistory">
+        <td>
+          <li>{{temp.agent}}</li>
+        </td>
+        <td>
+          <li>{{temp.date | date}}</li>
+        </td>
+        <td><li>{{temp.variety}}</li></td>
+        <td><li>{{temp.totalAmount}}</li></td>
+        <td><li>{{temp.netWeight}}</li></td>
+      </tr>
+    </table>
+  </ng-template>
+
+</p-dialog>
+
+
+  <!-- PAYMENT HISTORY -->
+
+  <p-dialog
+  [(visible)]="paymentHistoryDialog"
+  [style]="{ width : '450px' }"
+  header="Agent Payment Details"
+  [modal]="true"
+  styleClass="p-fluid">
+
+  <ng-template pTemplate="content">
+    <table style="padding: 12px;">
+      <tr>
+        <th>Agent Name</th>
+        <th>date</th>
+        <th>Amount</th>
+      </tr>
+      <tr *ngFor="let temp of paymenthistory">
+        <td>
+          <li>{{temp.agent}}</li>
+        </td>
+        <td>
+          <li>{{temp.date | date}}</li>
+        </td>
+        <td><li>{{temp.amount}}</li></td>
+      </tr>
+    </table>
+  </ng-template>
+
+</p-dialog>
+
+
+
+<!-- <mat-card *ngIf="purchaseHistoryDialog">
+  <mat-card-content>
+    <table>
+      <tr>
+        <th>Agent Name</th>
+        <th>date</th>
+        <th>Amount</th>
+      </tr>
+      <tr *ngFor="let temp of purchasehistory">
+        <td>
+          <li>{{temp.agent}}</li>
+        </td>
+        <td>
+          <li>{{temp.date}}</li>
+        </td>
+        <td><li>{{temp.totalAmount}}</li></td>
+      </tr>
+    </table>
+  </mat-card-content>
+</mat-card> -->

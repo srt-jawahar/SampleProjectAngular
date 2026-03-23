@@ -1,0 +1,11 @@
+{
+    "/MSFEstimates/api/": {
+    "target": "http://35.209.60.116:8086",
+    "secure": false,
+    "logLevel": "debug",
+    "changeOrigin": true,
+    "headers": {
+      "Connection": "keep-alive"
+  }
+}
+}

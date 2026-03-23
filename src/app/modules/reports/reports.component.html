@@ -1,0 +1,128 @@
+<form [formGroup]="reportEntryForm" (ngSubmit)="onSubmit()">
+  <mat-card class="shipping-card">
+      <mat-card-header>
+          <mat-card-title>Load Details Information</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+          <div class="row">
+              <div class="col-6">
+                  <mat-form-field class="full-width">
+                      <mat-label>Select Agent</mat-label> 
+                      <mat-select placeholder="Choose an Agent"
+                          formControlName="agent"                           >
+                      <mat-option *ngFor="let agent of agents" [value]="agent.value">
+                          {{ agent.value }}
+                      </mat-option>
+                      </mat-select>
+
+                      <mat-error *ngIf="reportEntryForm.controls['agent'].hasError('required')">
+                          Agent is <strong>required</strong>
+                      </mat-error>
+
+                  </mat-form-field>
+              </div>
+          </div>
+
+          <!-- <div class="row" *ngIf="hideAgentInput">
+              <div class="col-6">
+                <mat-form-field class="full-width">
+                  <input matInput placeholder="Agent Name" formControlName="agent" *ngIf="hideAgentInput">
+                </mat-form-field>
+              </div>
+            </div> -->
+
+          <!-- <div class="row">
+              <div class="col-6">
+                  <mat-form-field class="full-width">
+                      <mat-label>Choose a date</mat-label>
+                      <input matInput [matDatepicker]="picker" formControlName="date">
+                      <mat-hint>MM/DD/YYYY</mat-hint>
+                      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                      <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+              </div>
+          </div> -->
+
+          <!-- <div class="row">
+              <div class="col-6">
+                  <mat-form-field class="full-width">
+                      <mat-label>Amount</mat-label>
+                      <input type="number" matInput formControlName="amount" id="amount" name="amount">
+
+                      <mat-error *ngIf="reportEntryForm.controls[''].hasError('required')">
+                          Agent is <strong>required</strong>
+                      </mat-error>
+
+                  </mat-form-field>
+              </div>
+          </div> -->
+<p-toast></p-toast>
+      </mat-card-content>
+      <mat-card-actions>
+          <div class="p-field col-4 md">
+              <button
+                  pButton pRipple
+                  label="Check Load"
+                  class="p-button-raised p-button-success p-button-text"
+                  >
+              </button>
+          </div>
+      </mat-card-actions>
+  </mat-card>
+</form>
+
+<mat-card *ngIf="reportDialog">
+  <mat-card-content>
+    <table>
+      <tr>
+        <th>Agent Name</th>
+        <th>Date</th>
+        <th>Amount</th>
+      </tr>
+      <tr *ngFor="let temp of agentResponse">
+        <td>
+          <li>{{temp.agent}}</li>
+        </td>
+        <td>
+          <li>{{temp.date}}</li>
+        </td>
+        <td>
+          <li>{{temp.totalAmount}}</li>
+        </td>
+        <td>
+          <button pRipple pButton class="p-button-success p-button-text" (click)="viewLoadDetails(temp.loadId)">view</button>
+        </td>
+      </tr>
+    </table>
+    <footer align="center">
+      <button id="printButton" icon="pi pi-print" pButton pRipple class="p-button-outlined p-button-success" (click)="printPDF()">print</button>
+    </footer>
+  </mat-card-content>
+</mat-card>
+
+<p-dialog
+  [(visible)]="reportDialog1"
+  [style]="{ width : '450px' }"
+  header="Agent Load Details"
+  [modal]="true"
+  styleClass="p-fluid">
+
+  <ng-template pTemplate="content">
+    <mat-list *ngFor="let temp of loadDetails">
+      <p-divider></p-divider>
+      <span>{{temp.title}}</span>
+      <span id="answer">{{temp.content}}</span>
+    </mat-list>
+  </ng-template>
+
+  <ng-template pTemplate="footer">
+    <button
+      pButton
+      pRipple
+      class="p-button-outlined p-button-success"
+      icon="pi pi-print"
+      label="Print"
+      (click)="printPDFByLoad($event)"></button>
+  </ng-template>
+
+</p-dialog>

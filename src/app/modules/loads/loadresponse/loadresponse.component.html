@@ -1,0 +1,63 @@
+<p-table [value]="getLoadDetails">
+    <ng-template pTemplate="header">
+
+        <tr>
+          <th style="width: 3rem" rowspan="2">
+            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+          </th>
+          <th>loadId</th>
+          <th>date</th>
+          <th>vehicleNumber</th>
+          <th>agent</th>
+          <th>variety</th>
+          <th>grossWeight</th>
+          <th>tareWeight</th>
+          <th>pointrate</th>
+          <th>point</th>
+          <th>netWeight</th>
+          <th>netweightperton</th>
+          <th>tonRate</th>
+          <th>bags</th>
+          <th>commission</th>
+          <th>unloading</th>
+          <th>total</th>
+        </tr>
+        
+      </ng-template>
+    <ng-template pTemplate="body" let-loads>
+        <tr>
+            <td>
+                <p-tableCheckbox [value]="loads"></p-tableCheckbox>
+            </td>
+            <td>{{loads.loadId}}</td>
+            <td>{{loads.date}}</td>
+            <td>{{loads.vehicleNumber}}</td>
+            <td>{{loads.agent}}</td>
+            <td>{{loads.variety}}</td>
+            <td>{{loads.grossWeight}}</td>
+            <td>{{loads.tareWeight}}</td>
+            <td>{{loads.pointRate}}</td>
+            <td>{{loads.point}}</td>
+            <td>{{loads.netWeight}}</td>
+            <td>{{loads.netweighperTon}}</td>
+            <td>{{loads.tonRate}}</td>
+            <td>{{loads.bags}}</td>
+            <td>{{loads.commission}}</td>
+            <td>{{loads.unloading}}</td>
+            <td>{{loads.totalAmount}}</td>
+        </tr>
+    </ng-template>
+</p-table>
+
+<!-- <mat-card class="shipping-card">
+    <mat-card-header>Payment Details</mat-card-header>
+    <mat-card-content>
+        <div class="row">
+            <div class="col">
+                <p *ngFor="let col of cols">
+                    <li>{{col.header}}</li>
+                </p>
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card> -->

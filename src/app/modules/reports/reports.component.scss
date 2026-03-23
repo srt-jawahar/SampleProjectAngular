@@ -1,0 +1,37 @@
+li {
+    list-style: none;
+}
+
+small {
+    color: red;
+}
+
+table {
+    // border: 1px;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+// #loadTable tr th {
+//     border: 1px solid;
+// }
+
+
+
+table, td, th {
+    border: 1px solid;
+  }
+
+
+#title {
+    float: left;
+}
+
+#answer {
+    float: right;
+}
+
+#printButton {
+    width: 20%;
+    margin-top: 10px;
+}

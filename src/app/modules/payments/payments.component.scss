@@ -1,0 +1,29 @@
+.card{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+p-card {
+    margin-top: 2em;
+}
+
+table {
+    // border: 1px;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+// #loadTable tr th {
+//     border: 1px solid;
+// }
+
+
+
+table, td, th {
+    border: 1px solid;
+  }
+
+  li {
+    list-style: none;
+  }

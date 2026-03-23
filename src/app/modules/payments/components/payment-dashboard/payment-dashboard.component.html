@@ -1,0 +1,19 @@
+<p-card [style]="{'width': '25rem', 'margin-bottom': '2em'}" class="card">
+    <ng-template pTemplate="header">
+        <h3 style="text-align: center; margin-top: 5px; font-weight: bold;">Payment Details</h3>
+    </ng-template>
+    <ng-template pTemplate="body">
+        <p class="buttons">
+            <button 
+                pButton pRipple 
+                label="Payment Entry" 
+                class="p-button-raised p-button-success p-button-text"
+                routerLink="/dashboard/paymentEntry"
+                routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{exact : true}"></button>
+        </p>
+        <p class="buttons">
+            <button pButton pRipple label="Payment/Due Details" class="p-button-raised p-button-success p-button-text"></button>
+        </p>
+    </ng-template>
+</p-card>
